@@ -1,11 +1,9 @@
-#!name = 京东去广告（温和版）
+#!name = 京东
 #!desc = 基于 Hey-sayiwanna 的 JDPure v18 修改：只去开屏、弹窗与广告，默认保留首页楼层与 Plus 会员元素。可视化开关在京东「我的 → 设置 → 去广告设置」，也可直接在插件参数里改。脚本托管在本仓库，Loon 会自动拉取更新。
-#!author = Hey-sayiwanna
+#!author = Hey-sayiwanna & solovillee
 #!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/aa/22/0b/aa220b2c-8222-cce8-2101-b743dcf9cda2/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-85-220.png/512x512bb.jpg
-#!homepage = https://github.com/Hey-sayiwanna/Surge-Modules
-#!system = iOS,iPadOS
-#!loon_version = 3.2.1(734)
-#!date = 2026-12-07
+#!homepage = https://github.com/solovillee/Loon
+#!date = 2026-12-11
 #!tag = 去广告
 
 [Argument]
