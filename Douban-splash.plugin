@@ -1,13 +1,24 @@
 #!name = 豆瓣去开屏
-#!desc = 只去开屏广告（顺带拦 common_ads 通用广告接口与广告素材图）。豆瓣信息流广告在 App Store 版上基本去不掉，完整版插件需要 IPA 自签，故不做。需开启 MITM 并信任证书、屏蔽 QUIC；首次使用建议清一次豆瓣缓存或重装，否则本地缓存的开屏还会漏。
+#!desc = 只去开屏广告。现在豆瓣开屏多由腾讯优量汇、穿山甲等第三方广告 SDK 下发，故同时拦截这些广告域名；另拦豆瓣自有开屏接口与广告素材图。信息流广告在 App Store 版上基本去不掉（完整版需 IPA 自签），故不做。需开启 MITM 并信任证书、屏蔽 QUIC；装完务必卸载重装豆瓣清掉本地缓存的开屏素材，否则还会漏。
 #!author = solovillee
 #!homepage = https://github.com/solovillee/Loon
 #!openUrl = https://github.com/solovillee/Loon
 
-# 规则来源：blackmatrix7 ios_rule_script 与 RuCu6 MyBlockAds 中的豆瓣开屏规则，整理为独立插件
+# 规则来源：blackmatrix7 ios_rule_script、RuCu6 MyBlockAds 的豆瓣开屏规则，
+# 及社区反馈的豆瓣开屏广告 SDK 域名（腾讯优量汇 / 穿山甲），整理为独立插件
+
+[Rule]
+# 腾讯优量汇
+DOMAIN-SUFFIX,gdt.qq.com,REJECT
+DOMAIN-SUFFIX,e.qq.com,REJECT
+DOMAIN,mazu.m.qq.com,REJECT
+DOMAIN-SUFFIX,gdtimg.com,REJECT
+# 穿山甲
+DOMAIN-KEYWORD,pangolin-sdk-toutiao,REJECT
+DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
 
 [Rewrite]
-# 开屏广告接口
+# 豆瓣自有开屏广告接口
 ^https?:\/\/api\.douban\.com\/v\d\/app_ads\/ reject
 # 通用广告接口
 ^https?:\/\/api\.douban\.com\/b.*\/common_ads\? reject-dict
