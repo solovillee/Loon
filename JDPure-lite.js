@@ -25,8 +25,8 @@ function jdpure() {
   const ua = (() => { const h = ($request && $request.headers) || {}; for (const k of Object.keys(h)) if (k.toLowerCase() === "user-agent") return String(h[k]); return ""; })();
 
   // 1. 开关：Surge 参数 → 京东「设置 → 去广告设置」里保存的值（优先）
-  const args = { top_keep_tejia: 1, top_keep_new: 0, keep_wallet: 0, keep_home_floors: 1, keep_top_tabs: 1, keep_plus: 1 };
-  const ARG_MAP = { "顶栏保留特价": "top_keep_tejia", "顶栏保留新品": "top_keep_new", top_keep_tejia: "top_keep_tejia", top_keep_new: "top_keep_new", "我的保留钱包": "keep_wallet", keep_wallet: "keep_wallet", keep_home_floors: "keep_home_floors", keep_top_tabs: "keep_top_tabs", keep_plus: "keep_plus" };
+  const args = { top_keep_tejia: 1, top_keep_new: 0, keep_wallet: 0, keep_home_floors: 1, keep_plus: 1 };
+  const ARG_MAP = { "顶栏保留特价": "top_keep_tejia", "顶栏保留新品": "top_keep_new", top_keep_tejia: "top_keep_tejia", top_keep_new: "top_keep_new", "我的保留钱包": "keep_wallet", keep_wallet: "keep_wallet", keep_home_floors: "keep_home_floors", keep_plus: "keep_plus" };
   const IS_LOON = typeof $loon !== "undefined";
   const IS_QX = !IS_LOON && (typeof $task !== "undefined" || (typeof $prefs !== "undefined" && typeof $persistentStore === "undefined"));
   const store = typeof $persistentStore !== "undefined" ? {
@@ -393,12 +393,10 @@ function jdpure() {
           if (bc && bc[1] !== readStore("JDPure_tejia_channel")) writeStore(bc[1], "JDPure_tejia_channel");
         }
       }
-      if (!args.keep_top_tabs) {
-        const kept = mt.data.filter((tb) => tb && (keep.has(String(tb.tabName || "").trim()) || String(tb.tabType) === "0"));
-        if (kept.length && kept.length !== mt.data.length) { mt.data = kept; ch = true; }
-      }
+      const kept = mt.data.filter((tb) => tb && (keep.has(String(tb.tabName || "").trim()) || String(tb.tabType) === "0"));
+      if (kept.length && kept.length !== mt.data.length) { mt.data = kept; ch = true; }
       // v12：「特价」「新品」的链接去掉 mTabId，直接打开商品页，不再套顶部那排分栏（推荐 / 特价二手…）
-      for (const tb of args.keep_top_tabs ? [] : mt.data) {
+      for (const tb of mt.data) {
         if (tb && /^(?:特价|新品)$/.test(String(tb.tabName || "").trim()) && typeof tb.url === "string" && /[?&]mTabId=/.test(tb.url)) {
           tb.url = tb.url.replace(/([?&])mTabId=[^&#]*&?/, "$1").replace(/[?&]$/, "");
           ch = true;
@@ -678,7 +676,6 @@ function jdpure() {
       { k: "top_keep_new", n: "首页顶栏保留「新品」" },
       { k: "keep_wallet", n: "「我的」页保留钱包", d: "白条、金条、银行卡、钱包那一栏，京东和京东外卖都算" },
       { k: "keep_home_floors", n: "保留首页楼层", d: "金刚区、图标排、活动卡片、分类导航都留着，只去浮层和广告" },
-      { k: "keep_top_tabs", n: "保留首页顶栏全部分类", d: "关掉则顶栏只留首页、秒送（和上面选的特价/新品）" },
       { k: "keep_plus", n: "保留 Plus 会员元素", d: "「我的」页的 Plus 卡片和入口" }
     ];
     const reply = (status, type, b) => echo(status, { "Content-Type": type, "Cache-Control": "no-store, no-cache, must-revalidate" }, b);
