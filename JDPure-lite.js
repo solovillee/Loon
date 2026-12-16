@@ -1,5 +1,6 @@
-// JDPure-lite.js — 基于 Hey-sayiwanna JDPure v20 的温和版 (Hey-sayiwanna & solovillee)
-// 温和版改动：新增 keep_home_floors（默认保留首页金刚区/活动卡片/分类导航）与 keep_plus（默认保留 Plus 元素）两个开关，其余同上游 v20
+// JDPure-lite.js — 基于 Hey-sayiwanna JDPure v21 的温和版 (Hey-sayiwanna & solovillee)
+// 温和版改动：新增 keep_home_floors（默认保留首页金刚区/活动卡片/分类导航）与 keep_plus（默认保留 Plus 元素）两个开关，其余同上游 v21
+// v21：「去广告设置」页新增两个开关（只在设置页里，不进模块参数，默认关 = 和 v20 一样）：秒送 · 保留自提横条（hours_home / hours_feeds 的 Operation_Tags、floorStyle 92）；秒送 · 保留超级补贴（hours_feeds 的 HourlyGo_HotProductFloor）；其余净化一概不变
 // v20：订单列表每单下面的「恭喜您获得 x 元京东购物券 · 去领券」「PLUS 京东家政保洁服务免费兑换 · 解锁权益」横条去掉（queryListAsyncInfo 的 guide）；
 //      撤掉 v19 的「去掉首页东东」开关：实测删掉底栏配置里的东东没用，它由京东自己的「我的 → 设置 → 通用 → APP底部AI入口」开关控制，设置页里写了说明
 // v19：订单页顶部「送您 500 元个人补贴金」横幅本地回空（obtainBffGrowingInfo）；首页商品流接口改名 uniformRecommend9c，跟上，「惊喜优惠券」等卡片照旧去掉；
@@ -30,7 +31,7 @@ function jdpure() {
   const ua = (() => { const h = ($request && $request.headers) || {}; for (const k of Object.keys(h)) if (k.toLowerCase() === "user-agent") return String(h[k]); return ""; })();
 
   // 1. 开关：Surge 参数 → 京东「设置 → 去广告设置」里保存的值（优先）
-  const args = { top_keep_tejia: 1, top_keep_new: 0, keep_wallet: 0, keep_home_floors: 1, keep_plus: 1 };
+  const args = { top_keep_tejia: 1, top_keep_new: 0, keep_wallet: 0, keep_home_floors: 1, keep_plus: 1, ms_keep_ziti: 0, ms_keep_butie: 0 };
   const ARG_MAP = { "顶栏保留特价": "top_keep_tejia", "顶栏保留新品": "top_keep_new", top_keep_tejia: "top_keep_tejia", top_keep_new: "top_keep_new", "我的保留钱包": "keep_wallet", keep_wallet: "keep_wallet", keep_home_floors: "keep_home_floors", keep_plus: "keep_plus" };
   const IS_LOON = typeof $loon !== "undefined";
   const IS_QX = !IS_LOON && (typeof $task !== "undefined" || (typeof $prefs !== "undefined" && typeof $persistentStore === "undefined"));
@@ -662,8 +663,9 @@ function jdpure() {
     let ch = false;
     const sf = r.config && r.config.searchFloor;
     if (sf && Array.isArray(sf.data)) for (const s of sf.data) if (s && "searchWords" in s) { delete s.searchWords; ch = true; }
-    // 顶部图标（floorStyle 37）和运营标签横条整排去掉
-    if (filt(r, "data", (x) => x && String(x.floorStyle) !== "37" && !(x.tnConfigVO && x.tnConfigVO.businessCode === "nearby_HourlyGo_Operation_Tags") && !isAd(x))) ch = true;
+    // 顶部图标（floorStyle 37）和运营标签横条整排去掉；v21：设置页打开「秒送 · 保留自提横条」时横条留着
+    const keepZiti = !!args.ms_keep_ziti;
+    if (filt(r, "data", (x) => x && String(x.floorStyle) !== "37" && (keepZiti || !(x.tnConfigVO && x.tnConfigVO.businessCode === "nearby_HourlyGo_Operation_Tags")) && !isAd(x))) ch = true;
     // v11：独立秒送页顶部「常点 · 首页 · 购物」去掉「常点」
     const tt = r.config && r.config.topTabFloor;
     if (tt && Array.isArray(tt.data) && tt.data.length > 1) {
@@ -681,9 +683,13 @@ function jdpure() {
     if (!r) return false;
     let ch = false;
     // 「钓个外卖 · 再享6折 · 领券中心 · 签到领券」横条（92 / Operation_Tags）、「超级补贴」（38 / HotProductFloor）
+    // v21：设置页的两个开关打开时，对应那层不算要去的
+    const keepZiti = !!args.ms_keep_ziti, keepButie = !!args.ms_keep_butie;
     const isAdFloor = (x) => {
       const bc = String((x && x.tnConfigVO && x.tnConfigVO.businessCode) || "");
-      return !!x && (String(x.floorStyle) === "92" || bc === "nearby_HourlyGo_Operation_Tags" || bc === "HourlyGo_HotProductFloor");
+      if (!x) return false;
+      if (bc === "HourlyGo_HotProductFloor") return !keepButie;
+      return (String(x.floorStyle) === "92" || bc === "nearby_HourlyGo_Operation_Tags") && !keepZiti;
     };
     // v16：京东外卖 App 里这两层原样保留（删空会让筛选栏盖住第一家店，留空壳又多一条白条）；京东 App 的秒送页照旧去掉
     const hcf = r.homeChannelFloorVOS;
@@ -766,7 +772,9 @@ function jdpure() {
       { k: "top_keep_new", n: "首页顶栏保留「新品」" },
       { k: "keep_wallet", n: "「我的」页保留钱包", d: "白条、金条、银行卡、钱包那一栏，京东和京东外卖都算" },
       { k: "keep_home_floors", n: "保留首页楼层", d: "金刚区、图标排、活动卡片、分类导航都留着，只去浮层和广告" },
-      { k: "keep_plus", n: "保留 Plus 会员元素", d: "「我的」页的 Plus 卡片和入口" }
+      { k: "keep_plus", n: "保留 Plus 会员元素", d: "「我的」页的 Plus 卡片和入口" },
+      { k: "ms_keep_ziti", n: "秒送 · 保留自提横条", d: "秒送页「自提更省 · 领券中心 · 签到领豆」那一排" },
+      { k: "ms_keep_butie", n: "秒送 · 保留超级补贴", d: "秒送页的「超级补贴」商品楼层" }
     ];
     const reply = (status, type, b) => echo(status, { "Content-Type": type, "Cache-Control": "no-store, no-cache, must-revalidate" }, b);
     const readReqJson = () => {
