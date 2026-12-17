@@ -6,7 +6,7 @@
 
 ### 京东去广告（温和版）JDPure-lite
 
-基于 [Hey-sayiwanna/Surge-Modules](https://github.com/Hey-sayiwanna/Surge-Modules) 的京东去广告模块 JDPure v22 修改。原版是极致精简（首页只留搜索框和商品流、Plus 会员元素也移除），本版新增 2 个开关（默认开启，即温和模式）：
+基于 [Hey-sayiwanna/Surge-Modules](https://github.com/Hey-sayiwanna/Surge-Modules) 的京东去广告模块 JDPure v23 修改。原版是极致精简（首页只留搜索框和商品流、Plus 会员元素也移除），本版新增 2 个开关（默认开启，即温和模式）：
 
 - **保留首页楼层**：金刚区、图标排、活动卡片、分类导航都留着，只去浮层和广告
 - **保留 Plus 会员元素**：「我的」页的 Plus 卡片和入口留着
