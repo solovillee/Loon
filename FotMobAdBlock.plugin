@@ -1,0 +1,15 @@
+#!name=FotMob 去广告
+#!desc=拦截 FotMob 的 Nimbus 广告请求与自家 houseads 推广（2026-12-26 抓包确认），不动比赛数据与新闻接口
+#!author=Muse
+#!homepage=https://github.com/solovillee/Loon
+#!version=1.0.1
+#!date=2026-12-26
+
+[Rule]
+DOMAIN-SUFFIX,adsbynimbus.com,REJECT
+
+[Rewrite]
+^https?:\/\/pub\.fotmob\.com\/prod\/pub\/houseads - reject
+
+[Mitm]
+hostname = pub.fotmob.com
