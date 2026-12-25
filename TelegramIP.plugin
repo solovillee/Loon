@@ -1,0 +1,71 @@
+#!name = Telegram IP调度
+#!desc = 将Telegram的垃圾IP转移到优质IP上减少转圈加载（纯Host+Rule版，无脚本无MITM；t.me跳转请用单独的跳转插件）
+#!author = chaoscard (原作), sooyaaabo, Repcz / TomCatXue 维护版剥离
+#!homepage = https://github.com/solovillee/Loon
+#!icon = https://raw.githubusercontent.com/TomCatXue/MyCookieCenter/main/icons/telegram.png
+#!tag = Telegram,功能增强,分流优化
+#!type = normal
+#!version = 1.0.0
+#!date = 2026-12-25
+
+[Host]
+public-ip-ufzfgayd = 91.108.56.130, use-in-proxy=true
+public-ip-tzvqsnru = 91.108.56.130, use-in-proxy=true
+public-ip-yntnqnjl = 91.108.56.130, use-in-proxy=true
+public-ip-ugstfpcn = 91.108.56.130, use-in-proxy=true
+public-ip-kcmxxpmi = 91.108.56.130, use-in-proxy=true
+public-ip-dichkegm = 91.108.56.130, use-in-proxy=true
+public-ip-vxptwmej = 91.108.56.130, use-in-proxy=true
+public-ip-mybaqjif = 91.108.56.130, use-in-proxy=true
+public-ip-ogxfdzwv = 91.108.56.130, use-in-proxy=true
+public-ip-cmrissak = 91.108.56.130, use-in-proxy=true
+public-ip-zrkbuivv = 91.108.56.130, use-in-proxy=true
+public-ip-dsdefrau = 91.108.56.130, use-in-proxy=true
+public-ip-wquonpje = 91.108.56.130, use-in-proxy=true
+public-ip-wvwqebqf = 91.108.56.130, use-in-proxy=true
+public-ip-boozxbfr = 91.108.56.130, use-in-proxy=true
+public-ip-bxvnlscb = 91.108.56.130, use-in-proxy=true
+public-ip-ebiwndsp = 91.108.56.130, use-in-proxy=true
+public-ip-ufzfgayd = 91.108.56.135, use-in-proxy=true
+public-ip-tzvqsnru = 91.108.56.135, use-in-proxy=true
+public-ip-yntnqnjl = 91.108.56.135, use-in-proxy=true
+public-ip-ugstfpcn = 91.108.56.135, use-in-proxy=true
+public-ip-kcmxxpmi = 91.108.56.135, use-in-proxy=true
+public-ip-dichkegm = 91.108.56.135, use-in-proxy=true
+public-ip-vxptwmej = 91.108.56.135, use-in-proxy=true
+public-ip-mybaqjif = 91.108.56.135, use-in-proxy=true
+public-ip-ogxfdzwv = 91.108.56.135, use-in-proxy=true
+public-ip-cmrissak = 91.108.56.135, use-in-proxy=true
+public-ip-zrkbuivv = 91.108.56.135, use-in-proxy=true
+public-ip-dsdefrau = 91.108.56.135, use-in-proxy=true
+public-ip-wquonpje = 91.108.56.135, use-in-proxy=true
+public-ip-wvwqebqf = 91.108.56.135, use-in-proxy=true
+public-ip-boozxbfr = 91.108.56.135, use-in-proxy=true
+public-ip-bxvnlscb = 91.108.56.135, use-in-proxy=true
+public-ip-ebiwndsp = 91.108.56.135, use-in-proxy=true
+public-ip-ufzfgayd = 91.108.56.147, use-in-proxy=true
+public-ip-tzvqsnru = 91.108.56.147, use-in-proxy=true
+public-ip-yntnqnjl = 91.108.56.147, use-in-proxy=true
+public-ip-ugstfpcn = 91.108.56.147, use-in-proxy=true
+public-ip-kcmxxpmi = 91.108.56.147, use-in-proxy=true
+public-ip-dichkegm = 91.108.56.147, use-in-proxy=true
+public-ip-vxptwmej = 91.108.56.147, use-in-proxy=true
+public-ip-mybaqjif = 91.108.56.147, use-in-proxy=true
+public-ip-ogxfdzwv = 91.108.56.147, use-in-proxy=true
+public-ip-cmrissak = 91.108.56.147, use-in-proxy=true
+public-ip-zrkbuivv = 91.108.56.147, use-in-proxy=true
+public-ip-dsdefrau = 91.108.56.147, use-in-proxy=true
+public-ip-wquonpje = 91.108.56.147, use-in-proxy=true
+public-ip-wvwqebqf = 91.108.56.147, use-in-proxy=true
+public-ip-boozxbfr = 91.108.56.147, use-in-proxy=true
+public-ip-bxvnlscb = 91.108.56.147, use-in-proxy=true
+public-ip-ebiwndsp = 91.108.56.147, use-in-proxy=true
+
+[Rule]
+DOMAIN-SUFFIX,nagram.app,PROXY
+DOMAIN-SUFFIX,swiftgram.app,PROXY
+DOMAIN-SUFFIX,iturrit.com,PROXY
+DOMAIN-SUFFIX,imem.app,PROXY
+DOMAIN-SUFFIX,nicegram.app,PROXY
+DOMAIN-SUFFIX,nicegram.cloud,PROXY
+DOMAIN-SUFFIX,intentchat.app,PROXY
