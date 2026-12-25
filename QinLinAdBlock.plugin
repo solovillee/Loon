@@ -1,0 +1,15 @@
+#!name=亲邻开门去广告
+#!desc=拦截亲邻开门自有广告系统 qadx.qinlinad.com 的广告请求与素材（2026-12-25 抓包确认），不动开门与业务接口
+#!author=CYRA-33
+#!homepage=https://github.com/solovillee/Loon
+#!version=1.0.0
+#!date=2026-12-25
+
+[Rule]
+DOMAIN,qadx.qinlinad.com,PROXY
+
+[Rewrite]
+^https?:\/\/file\.qinlinad\.com\/qadx\/ - reject
+
+[Mitm]
+hostname = file.qinlinad.com
