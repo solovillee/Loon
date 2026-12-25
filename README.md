@@ -9,6 +9,7 @@
 | 京东去广告（温和版） | 去开屏、弹窗与广告，保留首页楼层与 Plus 元素 | `https://raw.githubusercontent.com/solovillee/Loon/main/JDPure-lite.plugin` |
 | Telegram IP 调度 | 优质 IP 调度，减少 Telegram 转圈 | `https://raw.githubusercontent.com/solovillee/Loon/main/TelegramIP.plugin` |
 | 亲邻开门去广告 | 拦截亲邻开门自有广告系统 | `https://raw.githubusercontent.com/solovillee/Loon/main/QinLinAdBlock.plugin` |
+| FotMob 去广告 | 拦截 Nimbus 广告与 FotMob 自家推广 | `https://raw.githubusercontent.com/solovillee/Loon/main/FotMobAdBlock.plugin` |
 
 ## 插件说明
 
@@ -44,6 +45,15 @@
 - 需要开启 MITM 并信任证书（拦广告素材路径用到 Rewrite）
 - 首页顶部的物业宣传横幅属于业务数据，不在本插件处理范围
 - 首页短视频流是微信视频号内容，屏蔽它会影响微信内视频号，故未处理
+
+### FotMob 去广告 `FotMobAdBlock.plugin`
+
+拦截 FotMob 的 Nimbus 广告请求与自家 `houseads` 推广位（FotMob+ 推广、关注横幅），不动比赛数据与新闻接口。
+
+注意：
+
+- 规则自带 `REJECT`，导入时「代理指向的策略」选什么都无所谓
+- 需要开启 MITM 并信任证书（拦 houseads 接口用到 Rewrite）
 
 ## 致谢
 
