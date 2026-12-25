@@ -1,17 +1,17 @@
 #!name = 京东
 #!desc = 基于 Hey-sayiwanna 的 JDPure v23 修改：只去开屏、弹窗与广告，默认保留首页楼层与 Plus 会员元素。可视化开关在京东「我的 → 设置 → 去广告设置」，也可直接在插件参数里改。脚本托管在本仓库，Loon 会自动拉取更新。
-#!author = Hey-sayiwanna & solovillee
+#!author = Hey-sayiwanna（原作）& CYRA-33（温和版修改）
 #!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/aa/22/0b/aa220b2c-8222-cce8-2101-b743dcf9cda2/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-85-220.png/512x512bb.jpg
 #!homepage = https://github.com/solovillee/Loon
 #!date = 2026-12-17
 #!tag = 去广告
 
 [Argument]
-top_keep_tejia = switch,true,tag=首页顶栏保留「特价」,desc=关闭后移除首页顶栏「特价」标签页（京东「我的 → 设置 → 去广告设置」里保存的设置优先）
-top_keep_new = switch,false,tag=首页顶栏保留「新品」,desc=开启后在首页顶栏加上「新品」标签页
-keep_wallet = switch,false,tag=「我的」页保留钱包,desc=开启后保留京东与京东外卖「我的」页钱包栏（白条 / 金条 / 银行卡 / 钱包）
-keep_home_floors = switch,true,tag=保留首页楼层,desc=开启后保留金刚区、图标排、活动卡片与分类导航，只去浮层和广告（京东「我的 → 设置 → 去广告设置」里保存的设置优先）
-keep_plus = switch,true,tag=保留 Plus 会员元素,desc=开启后保留「我的」页的 Plus 卡片和入口
+top_keep_tejia = switch,true,tag=首页顶栏保留「特价」,desc=关掉后首页顶栏不再显示「特价」标签页（京东「我的 → 设置 → 去广告设置」里保存的设置优先）
+top_keep_new = switch,false,tag=首页顶栏保留「新品」,desc=关掉后首页顶栏不再显示「新品」标签页
+keep_wallet = switch,false,tag=「我的」页保留钱包,desc=关掉后白条、金条、银行卡、钱包那一栏去掉，京东和京东外卖都算
+keep_home_floors = switch,true,tag=保留首页楼层,desc=关掉后金刚区、图标排、活动卡片、分类导航全部去掉，只留搜索框和商品流（京东「我的 → 设置 → 去广告设置」里保存的设置优先）
+keep_plus = switch,true,tag=保留 Plus 会员元素,desc=关掉后「我的」页的 Plus 卡片和入口去掉
 
 [Rule]
 # v20：拒绝一律用 REJECT-NO-DROP（Loon 官方文档已写明）：普通 REJECT 30 秒内被打 10 次会自动升级成 REJECT-DROP，京东拿不到回应只能干等超时，页面就转圈
