@@ -69,7 +69,7 @@
 
 ## 致谢
 
-- 插件编写与维护：Muse
+- 插件维护：[@solovillee](https://github.com/solovillee)
 - 上游作者：[@Hey-sayiwanna](https://github.com/Hey-sayiwanna)、[@chaoscard](https://github.com/chaoscard)、[@sooyaaabo](https://github.com/sooyaaabo)、[@Repcz](https://github.com/Repcz)、[@TomCatXue](https://github.com/TomCatXue)
 
 个人自用，请勿商用；不保证可用性，App 更新后失效属正常现象；如原作者希望下架，请联系删除。

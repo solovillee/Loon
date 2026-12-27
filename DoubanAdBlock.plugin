@@ -1,6 +1,6 @@
 #!name=豆瓣去广告
 #!desc=开屏广告接口返回空广告数据、竞价返回无人中标，拦截第三方广告 SDK 域名。不碰业务接口。
-#!author=Muse
+#!author=solovillee
 #!version=1.4.1
 
 [Rule]
