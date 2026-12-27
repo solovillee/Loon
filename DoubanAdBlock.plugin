@@ -1,7 +1,7 @@
 #!name=豆瓣去广告
-#!desc=开屏与首页、电影页广告接口返回空广告数据，拦截第三方广告监测域名。不碰业务接口。
+#!desc=开屏广告接口返回空广告数据、竞价返回无人中标，拦截第三方广告 SDK 域名。不碰业务接口。
 #!author=Muse
-#!version=1.4.0
+#!version=1.4.1
 
 [Rule]
 DOMAIN-SUFFIX,emarkdigital.cn,REJECT
@@ -17,12 +17,6 @@ DOMAIN-SUFFIX,zijieapi.com,REJECT
 ^https?:\/\/api\.douban\.com\/v2\/app_ads\/splash_show mock-response-body data-type=json data={"ad_info":null}
 ^https?:\/\/api\.douban\.com\/v2\/app_ads\/splash_bid mock-response-body data-type=json data={"sdk_win":0,"sdk_ad_info":null}
 ^https?:\/\/api\.douban\.com\/v2\/app_ads\/splash_statistics - reject-dict
-^https?:\/\/frodo\.douban\.com\/api\/v2\/home_ads mock-response-body data-type=json data={"cache_duration":7200}
-^https?:\/\/frodo\.douban\.com\/api\/v2\/movie\/ad - reject-dict
-
-^https?:\/\/frodo\.douban\.com\/api\/v2\/feature_switch response-body-replace-regex "enable_sdk_ad":\x20true "enable_sdk_ad":\x20false
-^https?:\/\/frodo\.douban\.com\/api\/v2\/feature_switch response-body-replace-regex "enable_feed_sdk_bidding":\x20true "enable_feed_sdk_bidding":\x20false
-^https?:\/\/frodo\.douban\.com\/api\/v2\/feature_switch response-body-replace-regex "personalized_ad_enabled":\x20true "personalized_ad_enabled":\x20false
 
 [Mitm]
-hostname = api.douban.com, frodo.douban.com
+hostname = api.douban.com
