@@ -1,9 +1,11 @@
 #!name=豆瓣去广告
 #!desc=开屏广告接口返回空广告数据、竞价返回无人中标，拦截第三方广告 SDK 域名。不碰业务接口。
 #!author=solovillee
-#!version=1.4.1
+#!version=1.4.2
 
 [Rule]
+DOMAIN-SUFFIX,erebor.douban.com,REJECT
+DOMAIN-SUFFIX,ad.doubanio.com,REJECT
 DOMAIN-SUFFIX,emarkdigital.cn,REJECT
 DOMAIN-SUFFIX,voiceads.cn,REJECT
 DOMAIN-SUFFIX,ym01.tech,REJECT
