@@ -10,6 +10,7 @@
 | Telegram IP 调度 | 优质 IP 调度，减少 Telegram 转圈 | `https://raw.githubusercontent.com/solovillee/Loon/main/TelegramIP.plugin` |
 | 亲邻开门去广告 | 拦截亲邻开门自有广告系统 | `https://raw.githubusercontent.com/solovillee/Loon/main/QinLinAdBlock.plugin` |
 | FotMob 去广告 | 拦截 Nimbus 广告与 FotMob 自家推广 | `https://raw.githubusercontent.com/solovillee/Loon/main/FotMobAdBlock.plugin` |
+| 豆瓣去广告 | 去开屏与应用内广告 | `https://raw.githubusercontent.com/solovillee/Loon/main/DoubanAdBlock.plugin` |
 
 ## 插件说明
 
@@ -54,6 +55,17 @@
 
 - 规则自带 `REJECT`，导入时「代理指向的策略」选什么都无所谓
 - 需要开启 MITM 并信任证书（拦 houseads 接口用到 Rewrite）
+
+### 豆瓣去广告 `DoubanAdBlock.plugin`
+
+开屏广告接口按原结构返回空广告、竞价接口返回无人中标，信息流关闭 SDK 广告开关，并拦截第三方广告 SDK 域名（抓包确认），不动业务接口。
+
+注意：
+
+- 规则自带 `REJECT`，导入时「代理指向的策略」选什么都无所谓
+- 需要开启 MITM 并信任证书
+- 已缓存到本地的 SDK 广告可能残留空位，过期或重装豆瓣后消失
+- 穿山甲等 SDK 域名为全局规则，其他 App 的同类广告也会被拦
 
 ## 致谢
 
