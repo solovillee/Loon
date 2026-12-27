@@ -2,7 +2,8 @@
 #!desc=拦截 FotMob 的 Nimbus 广告请求与自家 houseads 推广（2026-12-26 抓包确认），不动比赛数据与新闻接口
 #!author=solovillee
 #!homepage=https://github.com/solovillee/Loon
-#!version=1.0.1
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/07/d3/82/07d3822b-3f27-cb04-2a16-c707ee99581e/AppIcon-0-0-1x_U007epad-0-11-0-85-220.png/512x512bb.jpg
+#!version=1.0.2
 #!date=2026-12-26
 
 [Rule]
