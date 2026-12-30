@@ -6,7 +6,7 @@
 
 | 插件 | 用途 | 导入链接 |
 | --- | --- | --- |
-| 京东去广告（温和版） | 去开屏、弹窗与广告，保留首页楼层与 Plus 元素 | `https://raw.githubusercontent.com/solovillee/Loon/main/JDPure-lite.plugin` |
+| 京东去广告 | 去开屏、弹窗与广告，保留首页楼层与 Plus 元素 | `https://raw.githubusercontent.com/solovillee/Loon/main/JDPure-lite.plugin` |
 | Telegram IP 调度 | 优质 IP 调度，减少 Telegram 转圈 | `https://raw.githubusercontent.com/solovillee/Loon/main/TelegramIP.plugin` |
 | 亲邻开门去广告 | 拦截亲邻开门自有广告系统 | `https://raw.githubusercontent.com/solovillee/Loon/main/QinLinAdBlock.plugin` |
 | FotMob 去广告 | 拦截 Nimbus 广告与 FotMob 自家推广 | `https://raw.githubusercontent.com/solovillee/Loon/main/FotMobAdBlock.plugin` |
@@ -14,7 +14,7 @@
 
 ## 插件说明
 
-### 京东去广告（温和版）`JDPure-lite.plugin`
+### 京东去广告`JDPure-lite.plugin`
 
 只去开屏、弹窗与广告，默认保留首页楼层（金刚区、图标排、活动卡片、分类导航）与 Plus 会员元素；开屏、弹窗、搜索推广词、信息流广告卡照样拦截。适配京东 16.2.0，京东大版本更新后可能失效。
 

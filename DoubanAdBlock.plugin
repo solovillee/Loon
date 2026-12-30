@@ -1,5 +1,5 @@
 #!name=豆瓣去广告
-#!desc=开屏广告接口返回空广告数据、竞价返回无人中标，拦截第三方广告 SDK 域名。不碰业务接口。
+#!desc=去除豆瓣开屏与信息流广告
 #!author=solovillee
 #!homepage=https://github.com/solovillee/Loon
 #!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/14/0e/18/140e18f7-5ee8-c1a5-a4af-7354c60ed86c/AppIcon-0-0-1x_U007emarketing-0-7-0-85-220.png/512x512bb.jpg

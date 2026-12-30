@@ -1,5 +1,5 @@
 #!name = Telegram IP调度
-#!desc = 将Telegram的垃圾IP转移到优质IP上减少转圈加载（纯Host+Rule版，无脚本无MITM；t.me跳转请用单独的跳转插件）
+#!desc = 将 Telegram 流量调度到优质 IP，减少转圈加载
 #!author=chaoscard（原作）、sooyaaabo、Repcz、TomCatXue（维护版）& solovillee（纯 IP 调度版剥离）
 #!homepage = https://github.com/solovillee/Loon
 #!icon = https://raw.githubusercontent.com/TomCatXue/MyCookieCenter/main/icons/telegram.png

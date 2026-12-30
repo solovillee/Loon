@@ -1,5 +1,5 @@
 #!name=亲邻开门去广告
-#!desc=拦截亲邻开门自有广告系统 qadx.qinlinad.com 的广告请求与素材（2026-12-25 抓包确认），不动开门与业务接口
+#!desc=去除亲邻开门广告
 #!author=solovillee
 #!homepage=https://github.com/solovillee/Loon
 #!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d6/7f/8c/d67f8c35-596f-01fe-ccbe-3f1284e45b3d/AppIcon-0-0-1x_U007ephone-0-11-0-85-220.png/512x512bb.jpg
