@@ -1,11 +1,17 @@
-// JDPure-lite.js — 基于 Hey-sayiwanna JDPure v23 的温和版 (Hey-sayiwanna & solovillee)
-// 温和版改动：新增 keep_home_floors（默认保留首页金刚区/活动卡片/分类导航）与 keep_plus（默认保留 Plus 元素）两个开关，其余同上游 v23
-// v23：「我的」页资产栏下面的「礼遇有你 · 超级18 · 12期免息」大促横幅去掉（tnData.bigSaleFloor 等）；首页 welcomeHome 的 futureFloorList 清空，停掉后台整段预下载首页视频（实测打开首页后台下 21.7MB 抢网速）
-// v22：「秒送 · 保留自提横条」改成「秒送 · 保留顶部两排按钮」（开关 key 仍是 ms_keep_ziti，已保存的设置直接沿用）：打开后京东 App 秒送页顶部两排按钮
-//      （hours_home 的 floorStyle 37）连同运营标签横条一起保留（实测没有单独的「自提更省」横条，自提在按钮里）；两个秒送开关只管京东 App，京东外卖 App 不受影响；
-//      「我的」页订单栏下面的「去评价」条（订单楼层 tnData.commentRemindInfo）去掉
-// v21：「去广告设置」页新增两个开关（只在设置页里，不进模块参数，默认关 = 和 v20 一样）：秒送 · 保留自提横条（hours_home / hours_feeds 的 Operation_Tags、floorStyle 92）；秒送 · 保留超级补贴（hours_feeds 的 HourlyGo_HotProductFloor）；其余净化一概不变
-// v20：订单列表每单下面的「恭喜您获得 x 元京东购物券 · 去领券」「PLUS 京东家政保洁服务免费兑换 · 解锁权益」横条去掉（queryListAsyncInfo 的 guide）；
+// JDPure-lite.js — 基于 Hey-sayiwanna JDPure v24（模块 v23）的温和版 (Hey-sayiwanna & solovillee)
+// 温和版改动：新增 keep_home_floors（默认保留首页金刚区/活动卡片/分类导航）与 keep_plus（默认保留 Plus 元素）两个开关，只在京东「我的 → 设置 → 去广告设置」里改；其余同上游
+// v24（模块 v23）：编辑参数全部去掉，开关只认 App 里「我的 → 设置 → 去广告设置」保存的值，没保存过就用默认值（和以前参数的默认值一样）；
+//      页面处理和 v23 完全一样，一处没动
+// v23：「我的」页资产栏（优惠券 / 京豆 / 红包 / E 卡）下面的「礼遇有你 · 超级18 · 12期免息」大促横幅去掉（资产楼层 tnData.bigSaleFloor，
+//      没有大促时服务器本来就不带这一项）；首页 welcomeHome 的 futureFloorList 清空：它让 App 在后台把以后要用的首页视频整段预下载
+//      （实测一打开首页就后台下了 21.7 MB、持续 24 秒，正好和刷商品流抢网速），清空后到时候用到再现拉
+// v22：「秒送 · 保留自提横条」改成「秒送 · 保留顶部两排按钮」：打开后京东 App 秒送页顶部「自营秒送 · 外卖 · 超市秒送…自提 · 领券中心…」两排按钮
+//      （hours_home 的 floorStyle 37）连同运营标签横条一起保留（实测这个账号的秒送页根本没有单独的「自提更省」横条，自提在按钮里）；
+//      两个秒送开关只管京东 App，京东外卖 App 不管开没开都和 v20 一样；
+//      「我的」页订单栏下面的「外卖口味如何？发表评价分享购物体验 · 去评价」条（订单楼层 tnData.commentRemindInfo）去掉
+// v21：「去广告设置」页新增两个开关（只在设置页里，不进模块参数，默认关 = 和 v20 一样）：
+//      秒送 · 保留自提横条：秒送页「自提更省 · 领券中心 · 签到领豆」那一排（hours_home / hours_feeds 的 Operation_Tags、floorStyle 92）原样保留；
+//      秒送 · 保留超级补贴：秒送页「超级补贴」楼层（hours_feeds 的 HourlyGo_HotProductFloor）原样保留；其余净化一概不变// v20：订单列表每单下面的「恭喜您获得 x 元京东购物券 · 去领券」「PLUS 京东家政保洁服务免费兑换 · 解锁权益」横条去掉（queryListAsyncInfo 的 guide）；
 //      撤掉 v19 的「去掉首页东东」开关：实测删掉底栏配置里的东东没用，它由京东自己的「我的 → 设置 → 通用 → APP底部AI入口」开关控制，设置页里写了说明
 // v19：订单页顶部「送您 500 元个人补贴金」横幅本地回空（obtainBffGrowingInfo）；首页商品流接口改名 uniformRecommend9c，跟上，「惊喜优惠券」等卡片照旧去掉；
 //      提速省内存：basicConfig（约 750 KB）不再整包解析再生成，只把要改的十来个小段取出来改完原样拼回；其他页的商品流（订单页、商品页下面的推荐）不解析直接放行
@@ -34,9 +40,8 @@ function jdpure() {
   const url = ($request && $request.url) || "";
   const ua = (() => { const h = ($request && $request.headers) || {}; for (const k of Object.keys(h)) if (k.toLowerCase() === "user-agent") return String(h[k]); return ""; })();
 
-  // 1. 开关：Surge 参数 → 京东「设置 → 去广告设置」里保存的值（优先）
+  // 1. 开关：默认值 → 京东「我的 → 设置 → 去广告设置」里保存的值
   const args = { top_keep_tejia: 1, top_keep_new: 0, keep_wallet: 0, keep_home_floors: 1, keep_plus: 1, ms_keep_ziti: 0, ms_keep_butie: 0 };
-  const ARG_MAP = { "顶栏保留特价": "top_keep_tejia", "顶栏保留新品": "top_keep_new", top_keep_tejia: "top_keep_tejia", top_keep_new: "top_keep_new", "我的保留钱包": "keep_wallet", keep_wallet: "keep_wallet", keep_home_floors: "keep_home_floors", keep_plus: "keep_plus" };
   const IS_LOON = typeof $loon !== "undefined";
   const IS_QX = !IS_LOON && (typeof $task !== "undefined" || (typeof $prefs !== "undefined" && typeof $persistentStore === "undefined"));
   const store = typeof $persistentStore !== "undefined" ? {
@@ -59,37 +64,6 @@ function jdpure() {
     : $done({ response: { status, headers, body: b } });
   const readStore = (k) => { try { return store ? store.read(k) : null; } catch (_) { return null; } };
   const writeStore = (v, k) => { try { if (store) store.write(v, k); } catch (_) {} };
-  const applyArgVal = (rawK, rawV) => {
-    const key = ARG_MAP[rawK];
-    if (!key || rawV === undefined || rawV === null || rawV === "") return;
-    if (typeof rawV === "boolean") { args[key] = rawV ? 1 : 0; return; }
-    const s = String(rawV).trim();
-    if (!s || s.startsWith("{{{")) return;
-    if (s === "true") { args[key] = 1; return; }
-    if (s === "false") { args[key] = 0; return; }
-    args[key] = Number(s) ? 1 : 0;
-  };
-  if (typeof $argument === "object" && $argument !== null) {
-    for (const k of Object.keys($argument)) applyArgVal(k, $argument[k]);
-  } else if (typeof $argument === "string" && $argument) {
-    const trimmed = $argument.trim();
-    if (trimmed.startsWith("{") && trimmed.endsWith("}")) {
-      try {
-        const parsedArg = JSON.parse(trimmed);
-        if (parsedArg && typeof parsedArg === "object") {
-          for (const k of Object.keys(parsedArg)) applyArgVal(k, parsedArg[k]);
-        }
-      } catch (_) {}
-    } else {
-      for (const pair of $argument.split("&")) {
-        const eq = pair.indexOf("=");
-        if (eq <= 0) continue;
-        let k = pair.slice(0, eq).trim(), v = pair.slice(eq + 1).trim();
-        try { k = decodeURIComponent(k); v = decodeURIComponent(v); } catch (_) {}
-        applyArgVal(k, v);
-      }
-    }
-  }
   const SETTINGS_KEY = "JDPure_settings";
   let saved = null;
   try { const raw = readStore(SETTINGS_KEY); if (raw) saved = JSON.parse(raw); } catch (_) { saved = null; }
@@ -828,7 +802,7 @@ function jdpure() {
       return reply(ok ? 200 : 400, "application/json", JSON.stringify({ ok, cur: clean }));
     }
     if (/\/jdpure\/reset(?:\?|$)/.test(url)) { writeStore(null, SETTINGS_KEY); return reply(200, "application/json", '{"ok":true}'); }
-    const data = JSON.stringify({ items: ITEMS, cur: args, saved: !!saved, qx: IS_QX, loon: IS_LOON }).replace(/</g, "\\u003c");
+    const data = JSON.stringify({ items: ITEMS, cur: args, saved: !!saved }).replace(/</g, "\\u003c");
     const html = '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>去广告设置</title><style>' +
       ':root{--bg:#f2f2f7;--card:#fff;--fg:#1c1c1e;--sub:#8e8e93;--line:#e5e5ea;--acc:#ff3b30}' +
       '@media(prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--fg:#f2f2f7;--line:#38383a}}' +
@@ -841,10 +815,10 @@ function jdpure() {
       '.bar button{flex:1;height:46px;border:0;border-radius:12px;font-size:16px;font-weight:600;white-space:nowrap}.save{background:var(--acc);color:#fff}.reset{background:var(--card);color:var(--fg)}' +
       '.note{font-size:12px;line-height:1.6;color:var(--sub);margin:10px 4px}#toast{position:fixed;left:50%;top:40%;transform:translateX(-50%);background:rgba(0,0,0,.8);color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;display:none}' +
       '</style></head><body><div class="note" id="src"></div><div class="card" id="app"></div>' +
-      '<div class="note">其余去广告功能一直开着，不受上面开关影响。<br>保存后把京东划掉重新打开生效；这里的设置优先于 Surge / Loon 里的参数，点「恢复默认」回到模块或插件参数（Quantumult X 没有模块参数，回到默认）。<br>首页底栏左边的 AI 助手「东东」模块改不了：在京东「我的 → 设置 → 通用」里关掉「APP底部AI入口」就没了。</div>' +
+      '<div class="note">其余去广告功能一直开着，不受上面开关影响。<br>保存后把京东划掉重新打开生效；点「恢复默认」全部回到默认。<br>首页底栏左边的 AI 助手「东东」模块改不了：在京东「我的 → 设置 → 通用」里关掉「APP底部AI入口」就没了。</div>' +
       '<div class="bar"><button class="reset" id="reset">恢复默认</button><button class="save" id="save">保存</button></div><div id="toast"></div>' +
       '<script>var D=' + data + ';var V={};var CBS={};D.items.forEach(function(it){if(it.k)V[it.k]=D.cur[it.k]?1:0});' +
-      'var src=document.getElementById("src");src.textContent=D.saved?"当前用的是这里保存过的设置":(D.qx?"当前用的是默认设置":(D.loon?"当前用的是 Loon 插件参数":"当前用的是 Surge 模块参数"));' +
+      'var src=document.getElementById("src");src.textContent=D.saved?"当前用的是这里保存过的设置":"当前用的是默认设置";' +
       'var app=document.getElementById("app");var card=app;D.items.forEach(function(it){if(it.g){var h=document.createElement("div");h.className="g";h.textContent=it.g;app.appendChild(h);card=document.createElement("div");card.className="card";app.appendChild(card);return}var r=document.createElement("div");r.className="row";' +
       'var t=document.createElement("div");t.textContent=it.n;if(it.d){var s=document.createElement("div");s.className="d";s.textContent=it.d;t.appendChild(s)}r.appendChild(t);' +
       'var l=document.createElement("label");l.className="sw";var cb=document.createElement("input");cb.type="checkbox";cb.checked=!!V[it.k];CBS[it.k]=cb;cb.onchange=function(){V[it.k]=cb.checked?1:0};' +

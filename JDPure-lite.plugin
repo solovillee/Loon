@@ -1,17 +1,10 @@
 #!name = 京东
-#!desc = 基于 Hey-sayiwanna 的 JDPure v23 修改：只去开屏、弹窗与广告，默认保留首页楼层与 Plus 会员元素。可视化开关在京东「我的 → 设置 → 去广告设置」，也可直接在插件参数里改。脚本托管在本仓库，Loon 会自动拉取更新。
+#!desc = 基于 Hey-sayiwanna 的 JDPure v23（脚本 v24）修改：只去开屏、弹窗与广告，默认保留首页楼层与 Plus 会员元素。开关统一在京东「我的 → 设置 → 去广告设置」里改，插件参数已去掉。脚本托管在本仓库，Loon 会自动拉取更新。
 #!author=Hey-sayiwanna（原作）& solovillee（温和版修改）
 #!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/aa/22/0b/aa220b2c-8222-cce8-2101-b743dcf9cda2/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-85-220.png/512x512bb.jpg
 #!homepage = https://github.com/solovillee/Loon
-#!date = 2026-12-17
+#!date = 2026-12-30
 #!tag = 去广告
-
-[Argument]
-top_keep_tejia = switch,true,tag=首页顶栏保留「特价」,desc=关掉后首页顶栏不再显示「特价」标签页（京东「我的 → 设置 → 去广告设置」里保存的设置优先）
-top_keep_new = switch,false,tag=首页顶栏保留「新品」,desc=关掉后首页顶栏不再显示「新品」标签页
-keep_wallet = switch,false,tag=「我的」页保留钱包,desc=关掉后白条、金条、银行卡、钱包那一栏去掉，京东和京东外卖都算
-keep_home_floors = switch,true,tag=保留首页楼层,desc=关掉后金刚区、图标排、活动卡片、分类导航全部去掉，只留搜索框和商品流（京东「我的 → 设置 → 去广告设置」里保存的设置优先）
-keep_plus = switch,true,tag=保留 Plus 会员元素,desc=关掉后「我的」页的 Plus 卡片和入口去掉
 
 [Rule]
 # v20：拒绝一律用 REJECT-NO-DROP（Loon 官方文档已写明）：普通 REJECT 30 秒内被打 10 次会自动升级成 REJECT-DROP，京东拿不到回应只能干等超时，页面就转圈
@@ -78,15 +71,15 @@ DOMAIN-SUFFIX,jingxi.com,DIRECT
 
 [Script]
 # 一、京东「我的 → 设置 → 去广告设置」本地开关页面（保存、恢复默认都走这一条；保存的开关值在网址里，不用读请求体）
-http-request ^https?:\/\/pro\.m\.jd\.com\/jdpure\/ script-path=https://raw.githubusercontent.com/solovillee/loon/main/JDPure-lite.js, requires-body=false, timeout=10, argument=[{top_keep_tejia},{top_keep_new},{keep_wallet},{keep_home_floors},{keep_plus}], tag=京东去广告设置页
+http-request ^https?:\/\/pro\.m\.jd\.com\/jdpure\/ script-path=https://raw.githubusercontent.com/solovillee/loon/main/JDPure-lite.js, requires-body=false, timeout=10, tag=京东去广告设置页
 
 # 二、广告弹窗、引导气泡、底栏轮播角标、直播红包雨气泡与搜索框推广词：请求阶段本地 0ms 直接返回（内容与 Surge 版 Map Local 完全一致）
 http-request ^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com)\/client\.action\?(?:.*&)?functionId=(?:queryPagePopWindow|babelGetGuideTips|getWidgetV\d+|stationPullService|pendant|videoRedPacket|hourOrder_entrance_bubble|discoverCorner\w*|bottomNavigationCorner\w*|cornerCarousel|getBubbleInfo|searchBoxWord|cfc_traces|obtainBffGrowingInfo)(?:&|$) script-path=https://raw.githubusercontent.com/solovillee/loon/main/JDPure-lite.js, requires-body=false, timeout=8, tag=京东弹窗与角标本地秒空
 http-request ^https?:\/\/color\.jddj\.com\/client\.action\?(?:.*&)?functionId=search_recommendRanking(?:&|$) script-path=https://raw.githubusercontent.com/solovillee/loon/main/JDPure-lite.js, requires-body=false, timeout=8, tag=京东秒送搜索热榜秒空
 
 # 三、京东与京东外卖核心接口及 H5 活动页净化
-http-response ^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)\/(?:client\.action|api)?\?(?:[^#]*&)?functionId=(?:basicConfig|start|welcomeHome|personinfoBusiness|myOrderInfo|deliverLayer|orderTrackBusiness|getTabHomeInfo|queryFloorDataForColor|hours_home|hours_feeds_\d+|hours_feeds_page|wmHome|dp\w*|dianping\w*|uniformRecommend\w*|payFinish\w*|getPayFinish\w*|queryMessages\w*|accountButtonV714|msgConfig|cart|qryAppBabelFloors|queryUpgradeMultiTab|myjdSetBusiness|jdDiscoveryFloorWithList|videoHb_newCustomerHbLayer|hotSearchTerms|wareBusiness|queryWechatDomainActivity_jsf|queryListAsyncInfo)(?:&|$) script-path=https://raw.githubusercontent.com/solovillee/loon/main/JDPure-lite.js, requires-body=true, timeout=10, argument=[{top_keep_tejia},{top_keep_new},{keep_wallet},{keep_home_floors},{keep_plus}], tag=京东核心页面净化
-http-response ^https?:\/\/(?:pro|h5static)\.m\.jd\.com\/mall\/active\/(?:3qiRpDyYgnnYFbuzuTatBgbKdtFr|3ejBfFZtaQMQ4RYpBxHekmm9vyrs)\/ script-path=https://raw.githubusercontent.com/solovillee/loon/main/JDPure-lite.js, requires-body=true, timeout=10, argument=[{top_keep_tejia},{top_keep_new},{keep_wallet},{keep_home_floors},{keep_plus}], tag=京东活动页净化
+http-response ^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)\/(?:client\.action|api)?\?(?:[^#]*&)?functionId=(?:basicConfig|start|welcomeHome|personinfoBusiness|myOrderInfo|deliverLayer|orderTrackBusiness|getTabHomeInfo|queryFloorDataForColor|hours_home|hours_feeds_\d+|hours_feeds_page|wmHome|dp\w*|dianping\w*|uniformRecommend\w*|payFinish\w*|getPayFinish\w*|queryMessages\w*|accountButtonV714|msgConfig|cart|qryAppBabelFloors|queryUpgradeMultiTab|myjdSetBusiness|jdDiscoveryFloorWithList|videoHb_newCustomerHbLayer|hotSearchTerms|wareBusiness|queryWechatDomainActivity_jsf|queryListAsyncInfo)(?:&|$) script-path=https://raw.githubusercontent.com/solovillee/loon/main/JDPure-lite.js, requires-body=true, timeout=10, tag=京东核心页面净化
+http-response ^https?:\/\/(?:pro|h5static)\.m\.jd\.com\/mall\/active\/(?:3qiRpDyYgnnYFbuzuTatBgbKdtFr|3ejBfFZtaQMQ4RYpBxHekmm9vyrs)\/ script-path=https://raw.githubusercontent.com/solovillee/loon/main/JDPure-lite.js, requires-body=true, timeout=10, tag=京东活动页净化
 
 [Host]
 *.jddebug.com = 0.0.0.0
